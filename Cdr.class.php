@@ -602,7 +602,7 @@ class Cdr extends \FreePBX_Helpers implements \BMO {
 				$sql .= " AND uniqueid != :uid";
 				$params[':uid'] = $excludeUniqueid;
 			}
-			$sql .= " ORDER BY sequence ASC LIMIT 1";
+			$sql .= " AND lastapp != 'ParkedCall' ORDER BY sequence ASC LIMIT 1";
 			$sth = $this->cdrdb->prepare($sql);
 			$sth->execute($params);
 			$row = $sth->fetch(\PDO::FETCH_ASSOC);
@@ -611,7 +611,7 @@ class Cdr extends \FreePBX_Helpers implements \BMO {
 			}
 		}
 
-		$sql = "SELECT cnum, cnam, clid FROM ".$table." WHERE linkedid = :linkedid AND did != '' AND cnum != ''";
+		$sql = "SELECT cnum, cnam, clid FROM ".$table." WHERE linkedid = :linkedid AND did != '' AND cnum != '' AND lastapp != 'ParkedCall'";
 		$params = [':linkedid' => $linkedid];
 		if ($excludeNumber !== '') {
 			$sql .= " AND cnum != :excludeNum";
@@ -639,7 +639,7 @@ class Cdr extends \FreePBX_Helpers implements \BMO {
 			$sql .= " AND uniqueid != :uid";
 			$params[':uid'] = $excludeUniqueid;
 		}
-		$sql .= " ORDER BY sequence ASC LIMIT 1";
+		$sql .= " AND lastapp != 'ParkedCall' ORDER BY sequence ASC LIMIT 1";
 		$sth = $this->cdrdb->prepare($sql);
 		$sth->execute($params);
 		$row = $sth->fetch(\PDO::FETCH_ASSOC);
