@@ -92,7 +92,7 @@ switch ($action) {
 
 // FREEPBX-8845
 foreach ($_POST as $k => $v) {
-	$_POST[$k] = preg_replace('/;/', ' ', (string) $dbcdr->escapeSimple($v));
+	$_POST[$k] = preg_replace('/;/', ' ', (string) $v);
 }
 
 //if need_csv is true then need_html should be true
@@ -408,7 +408,7 @@ if (isset($amp_conf['CEL_ENABLED']) && $amp_conf['CEL_ENABLED'] && !isset($_POST
 	echo '<a id="CEL"></a>';
 	$cdr_uids = [];
 
-	$uid = $dbcdr->escapeSimple($_REQUEST['uid']);
+	$uid = $_REQUEST['uid'];
 
 	// If it's not defined, use $db_name, which is already escaped above.
 	$db_cel_name = !empty($amp_conf['CELDBNAME'])?$amp_conf['CELDBNAME']:$db_name;
@@ -477,9 +477,14 @@ if (isset($amp_conf['CEL_ENABLED']) && $amp_conf['CEL_ENABLED'] && !isset($_POST
 	// displays the CDR data, in this case all related records that are involved with
 	// this event stream.
 	//
-	$where = "WHERE `uniqueid` IN ('" . implode("','",array_unique($cdr_uids)) . "')";
+	$ids = array_values(array_unique($cdr_uids));
+	if (!$ids) {
+		$ids = [''];
+	}
+	$ph = implode(',', array_fill(0, count($ids), '?'));
+	$where = "WHERE `uniqueid` IN ($ph)";
 	$query = "SELECT `calldate`, `clid`, `did`, `src`, `dst`, `dcontext`, `channel`, `dstchannel`, `lastapp`, `lastdata`, `duration`, `billsec`, `disposition`, `amaflags`, `accountcode`, `uniqueid`, `userfield`, unix_timestamp(calldate) as `call_timestamp`, `recordingfile`, `cnum`, `cnam`, `outbound_cnum`, `outbound_cnam`, `dst_cnam` FROM $db_name.$db_table_name $where";
-	$resultscdr = $dbcdr->getAll($query, DB_FETCHMODE_ASSOC);
+	$resultscdr = $dbcdr->getAll($query, $ids, DB_FETCHMODE_ASSOC);
 }
 if(!isset($_POST['need_csv'])) {
        echo '<a id="CDR"></a>';
@@ -498,7 +503,7 @@ if (empty($_POST['startday'])) {
 $starthour = empty($_POST['starthour']) ? '00' : sprintf('%02d',$_POST['starthour']);
 $startmin = empty($_POST['startmin']) ? '00' : sprintf('%02d',$_POST['startmin']);
 
-$startdate = "'$startyear-$startmonth-$startday $starthour:$startmin:00'";
+$startdate = "$startyear-$startmonth-$startday $starthour:$startmin:00";
 $start_timestamp = mktime( $starthour, $startmin, 59, $startmonth, $startday, $startyear );
 
 $endmonth = empty($_POST['endmonth']) ? date('m') : $_POST['endmonth'];
@@ -512,7 +517,7 @@ if (empty($_POST['endday']) || (isset($_POST['endday']) && ($_POST['endday'] > d
 $endhour = empty($_POST['endhour']) ? '23' : sprintf('%02d',$_POST['endhour']);
 $endmin = empty($_POST['endmin']) ? '59' : sprintf('%02d',$_POST['endmin']);
 
-$enddate = "'$endyear-$endmonth-$endday $endhour:$endmin:59'";
+$enddate = "$endyear-$endmonth-$endday $endhour:$endmin:59";
 $end_timestamp = mktime( $endhour, $endmin, 59, $endmonth, $endday, $endyear );
 
 #
@@ -536,7 +541,8 @@ if ( !isset($_POST['dst']) ) {
 	$dst_number = cdr_asteriskregexp2sqllike( 'dst', '' );
 }
 
-$date_range = "calldate BETWEEN $startdate AND $enddate";
+$date_range = "calldate BETWEEN ? AND ?";
+$params = [$startdate, $enddate];
 
 $mod_vars['outbound_cnum'][] = $outbound_cnum_number;
 $mod_vars['outbound_cnum'][] = empty($_POST['outbound_cnum_mod']) ? NULL : $_POST['outbound_cnum_mod'];
@@ -574,6 +580,7 @@ $raw_limit = (isset($_POST['limit']) && $_POST['limit'] !== '') ? $_POST['limit'
 $result_limit = max(1, min((int) $raw_limit, 100000));
 
 $multi = ['dst', 'cnum', 'outbound_cnum'];
+$filter_params = [];
 foreach ($mod_vars as $key => $val) {
 	if (is_blank($val[0])) {
 		unset($_POST[$key.'_mod']);
@@ -590,17 +597,20 @@ foreach ($mod_vars as $key => $val) {
 					if (count($values) > 1) {
 						foreach ($values as $key_like => $value_like) {
 							if ($key_like == 0) {
-								${$key} = "AND ($key $pre_like LIKE '%$value_like%'";
+								${$key} = "AND ($key $pre_like LIKE ?";
 							} else {
- 								${$key} .= " OR $key $pre_like LIKE '%$value_like%'";
+ 								${$key} .= " OR $key $pre_like LIKE ?";
 							}
+							$filter_params[$key][] = '%'.$value_like.'%';
 						}
 						${$key} .= ")";
 					} else {
-						${$key} = "AND $key $pre_like LIKE '%$val[0]%'";
+						${$key} = "AND $key $pre_like LIKE ?";
+						$filter_params[$key][] = '%'.$val[0].'%';
 					}
 				} else {
-					${$key} = "AND $key $pre_like LIKE '%$val[0]%'";
+					${$key} = "AND $key $pre_like LIKE ?";
+					$filter_params[$key][] = '%'.$val[0].'%';
 				}
 			break;
 			case "ends_with":
@@ -609,25 +619,29 @@ foreach ($mod_vars as $key => $val) {
 					if (count($values) > 1) {
 						foreach ($values as $key_like => $value_like) {
 							if ($key_like == 0) {
-								${$key} = "AND ($key $pre_like LIKE '%$value_like'";
+								${$key} = "AND ($key $pre_like LIKE ?";
 							} else {
-								${$key} .= " OR $key $pre_like LIKE '%$value_like'";
+								${$key} .= " OR $key $pre_like LIKE ?";
 							}
+							$filter_params[$key][] = '%'.$value_like;
 						}
 						${$key} .= ")";
 					} else {
-						${$key} = "AND $key $pre_like LIKE '%$val[0]'";
+						${$key} = "AND $key $pre_like LIKE ?";
+						$filter_params[$key][] = '%'.$val[0];
 					}
 				} else {
-					${$key} = "AND $key $pre_like LIKE '%$val[0]'";
+					${$key} = "AND $key $pre_like LIKE ?";
+					$filter_params[$key][] = '%'.$val[0];
 				}
 			break;
 			case "exact":
 				if ( $val[2] == 'true' ) {
-					${$key} = "AND $key != '$val[0]'";
+					${$key} = "AND $key != ?";
 				} else {
-					${$key} = "AND $key = '$val[0]'";
+					${$key} = "AND $key = ?";
 				}
+				$filter_params[$key][] = $val[0];
 			break;
 			case "asterisk-regexp":
 				$ast_dids = preg_split('/\s*,\s*/', (string) $val[0], -1, PREG_SPLIT_NO_EMPTY);
@@ -643,7 +657,8 @@ foreach ($mod_vars as $key => $val) {
 							$adid = substr($adid,1);
 						}
 					}
-					$ast_key .= " $key $pre_like RLIKE '^$adid\$'";
+					$ast_key .= " $key $pre_like RLIKE ?";
+					$filter_params[$key][] = '^'.$adid.'$';
 				}
 				${$key} = "AND  $ast_key ";
 			break;
@@ -654,30 +669,50 @@ foreach ($mod_vars as $key => $val) {
 					if (count($values) > 1) {
 						foreach ($values as $key_like => $value_like) {
 							if ($key_like == 0) {
-								${$key} = "AND ($key $pre_like LIKE '$value_like%'";
+								${$key} = "AND ($key $pre_like LIKE ?";
 							} else {
-								${$key} .= " OR $key $pre_like LIKE '$value_like%'";
+								${$key} .= " OR $key $pre_like LIKE ?";
 							}
+							$filter_params[$key][] = $value_like.'%';
 						}
 						${$key} .= ")";
 					} else {
-						${$key} = "AND $key $pre_like LIKE '$val[0]%'";
+						${$key} = "AND $key $pre_like LIKE ?";
+						$filter_params[$key][] = $val[0].'%';
 					}
 				} else {
-					${$key} = "AND $key $pre_like LIKE '$val[0]%'";
+					${$key} = "AND $key $pre_like LIKE ?";
+					$filter_params[$key][] = $val[0].'%';
 				}
 			break;
 		}
 	}
 }
 
+$disposition_params = [];
 if ( isset($_POST['disposition_neg']) && $_POST['disposition_neg'] == 'true' ) {
-	$disposition = (empty($_POST['disposition']) || $_POST['disposition'] == 'all') ? NULL : "AND disposition != '$_POST[disposition]'";
+	if (empty($_POST['disposition']) || $_POST['disposition'] == 'all') {
+		$disposition = NULL;
+	} else {
+		$disposition = "AND disposition != ?";
+		$disposition_params[] = $_POST['disposition'];
+	}
 } else {
-	$disposition = (empty($_POST['disposition']) || $_POST['disposition'] == 'all') ? NULL : "AND disposition = '$_POST[disposition]'";
+	if (empty($_POST['disposition']) || $_POST['disposition'] == 'all') {
+		$disposition = NULL;
+	} else {
+		$disposition = "AND disposition = ?";
+		$disposition_params[] = $_POST['disposition'];
+	}
 }
 
-$duration = (!isset($_POST['dur_min']) || is_blank($_POST['dur_max'])) ? NULL : "AND duration BETWEEN '$_POST[dur_min]' AND '$_POST[dur_max]'";
+$duration_params = [];
+if (!isset($_POST['dur_min']) || is_blank($_POST['dur_max'])) {
+	$duration = NULL;
+} else {
+	$duration = "AND duration BETWEEN ? AND ?";
+	$duration_params = [$_POST['dur_min'], $_POST['dur_max']];
+}
 $allowedOrders = ['calldate','clid','src','dst','duration','billsec','disposition','cnum','cnam','did','accountcode','outbound_cnum','outbound_cnam','dst_cnam','userfield'];
 $orderCol = in_array($_POST['order'] ?? '', $allowedOrders) ? $_POST['order'] : 'calldate';
 $order = "ORDER BY `$orderCol`";
@@ -698,20 +733,34 @@ if (isset($dst)) {
   $dst_type = substr((string) $dst, 0 ,strpos((string) $dst , 'dst') -1);
   $dst_remaining = substr(trim((string) $dst,"()"), strpos((string) $dst , 'dst'));
   $dstchannel = str_replace('dst', 'dstchannel', $dst_remaining);
-  $dst = "$dst_type ($dst_remaining OR $dstchannel)";
+	$dst = "$dst_type ($dst_remaining OR $dstchannel)";
 }
+if (!empty($filter_params['cnum'])) {
+	$filter_params['cnum'] = array_merge($filter_params['cnum'], $filter_params['cnum']);
+}
+if (!empty($filter_params['dst'])) {
+	$filter_params['dst'] = array_merge($filter_params['dst'], $filter_params['dst']);
+}
+$filter_values = [];
+foreach (['cnum','outbound_cnum','cnam','dst_cnam','did','dst','userfield','accountcode'] as $field) {
+	if (!empty($filter_params[$field])) {
+		$filter_values = array_merge($filter_values, $filter_params[$field]);
+	}
+}
+$filter_values = array_merge($filter_values, $disposition_params, $duration_params);
+$params = array_merge([$startdate, $enddate], $filter_values);
 // Build the "WHERE" part of the query
 $where = "WHERE $date_range $cnum $outbound_cnum $cnam $dst_cnam $did $dst $userfield $accountcode $disposition $duration";
 
 if ( isset($_POST['need_csv']) && $_POST['need_csv'] == 'true' ) {
 	$query = "(SELECT calldate, clid, did, src, dst, dcontext, channel, dstchannel, lastapp, lastdata, duration, billsec, disposition, amaflags, accountcode, uniqueid, userfield, cnum, cnam, outbound_cnum, outbound_cnam, dst_cnam, recordingfile, linkedid, peeraccount, sequence FROM $db_name.$db_table_name $where $order $sort LIMIT $result_limit)";
-	$resultcsv = $dbcdr->getAll($query, DB_FETCHMODE_ASSOC);
+	$resultcsv = $dbcdr->getAll($query, $params, DB_FETCHMODE_ASSOC);
 	cdr_export_csv($resultcsv);
 }
 
 if ( empty($resultcdr) && isset($_POST['need_html']) && $_POST['need_html'] == 'true' ) {
 	$query = "SELECT `calldate`, `clid`, `did`, `src`, `dst`, `dcontext`, `channel`, `dstchannel`, `lastapp`, `lastdata`, `duration`, `billsec`, `disposition`, `amaflags`, `accountcode`, `uniqueid`, `userfield`, unix_timestamp(calldate) as `call_timestamp`, `recordingfile`, `cnum`, `cnam`, `outbound_cnum`, `outbound_cnam`, `dst_cnam`  FROM $db_name.$db_table_name $where $order $sort LIMIT $result_limit";
-	$resultscdr = $dbcdr->getAll($query, DB_FETCHMODE_ASSOC);
+	$resultscdr = $dbcdr->getAll($query, $params, DB_FETCHMODE_ASSOC);
 	$resultscdr = is_array($resultscdr) ? $resultscdr : [];
 	foreach($resultscdr as &$call) {
 		$file = FreePBX::Cdr()->processPath($call['recordingfile']);
@@ -952,7 +1001,7 @@ switch ($group) {
 
 if ( isset($_POST['need_chart']) && $_POST['need_chart'] == 'true' ) {
 	$query2 = "SELECT $group_by_field AS group_by_field, count(*) AS total_calls, sum(duration) AS total_duration FROM $db_name.$db_table_name $where GROUP BY group_by_field ORDER BY group_by_field ASC LIMIT $result_limit";
-	$result2 = $dbcdr->getAll($query2, DB_FETCHMODE_ASSOC);
+	$result2 = $dbcdr->getAll($query2, $params, DB_FETCHMODE_ASSOC);
 
 	$tot_calls = 0;
 	$tot_duration = 0;
@@ -1015,7 +1064,8 @@ if ( isset($_POST['need_chart']) && $_POST['need_chart'] == 'true' ) {
 	}
 }
 if ( isset($_POST['need_chart_cc']) && $_POST['need_chart_cc'] == 'true' ) {
-	$date_range = "( (calldate BETWEEN $startdate AND $enddate) or (calldate + interval duration second  BETWEEN $startdate AND $enddate) or ( calldate + interval duration second >= $enddate AND calldate <= $startdate ) )";
+	$date_range = "( (calldate BETWEEN ? AND ?) or (calldate + interval duration second BETWEEN ? AND ?) or ( calldate + interval duration second >= ? AND calldate <= ? ) )";
+	$chart_params = array_merge([$startdate, $enddate, $startdate, $enddate, $enddate, $startdate], $filter_values);
 	$where = "WHERE $date_range $cnum $outbound_cnum $cnam $dst_cnam $did $dst $userfield $accountcode $disposition $duration";
 
 	$tot_calls = 0;
@@ -1025,7 +1075,7 @@ if ( isset($_POST['need_chart_cc']) && $_POST['need_chart_cc'] == 'true' ) {
 	if ( !str_contains((string) $group_by_field,'DATE_FORMAT') ) {
 		/* not date time fields */
 		$query3 = "SELECT $group_by_field AS group_by_field, count(*) AS total_calls, unix_timestamp(calldate) AS ts, duration FROM $db_name.$db_table_name $where GROUP BY group_by_field, unix_timestamp(calldate) ORDER BY group_by_field ASC LIMIT $result_limit";
-		$result3 = $dbcdr->getAll($query3, DB_FETCHMODE_ASSOC);
+		$result3 = $dbcdr->getAll($query3, $chart_params, DB_FETCHMODE_ASSOC);
 		$group_by_str = '';
 		foreach($result3 as $row) {
 			if ( $group_by_str != $row['group_by_field'] ) {
@@ -1051,7 +1101,7 @@ if ( isset($_POST['need_chart_cc']) && $_POST['need_chart_cc'] == 'true' ) {
 	} else {
 		/* data fields */
 		$query3 = "SELECT unix_timestamp(calldate) AS ts, duration FROM $db_name.$db_table_name $where ORDER BY unix_timestamp(calldate) ASC LIMIT $result_limit";
-		$result3 = $dbcdr->getAll($query3, DB_FETCHMODE_ASSOC);
+		$result3 = $dbcdr->getAll($query3, $chart_params, DB_FETCHMODE_ASSOC);
 		$group_by_str = '';
 		foreach($result3 as $row) {
 			$group_by_str_cur = substr(strftime($group_by_field_php[0],$row['ts']),0,$group_by_field_php[1]) . $group_by_field_php[2];
