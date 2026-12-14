@@ -733,10 +733,14 @@ class Cdr extends \FreePBX_Helpers implements \BMO {
 		$after = !empty($after) ? (int) $after : 0;
 		$whereClause = " ";
 		if((isset($startDate) && !empty($startDate)) && (isset($endDate) && !empty($endDate))){
-			$whereClause = " where DATE(calldate) BETWEEN '".$startDate."' AND '".$endDate."'";
+			$whereClause = " where DATE(calldate) BETWEEN :startDate AND :endDate";
 		}
 		$sql = "SELECT *, UNIX_TIMESTAMP(calldate) As timestamp FROM ".$this->getDbTable()." ".$whereClause." Order By ".$orderby." DESC LIMIT :limitValue OFFSET :afterValue";
 		$sth = $this->cdrdb->prepare($sql);
+		if((isset($startDate) && !empty($startDate)) && (isset($endDate) && !empty($endDate))){
+			$sth->bindValue(':startDate', $startDate);
+			$sth->bindValue(':endDate', $endDate);
+		}
 		$sth->bindValue(':limitValue', (int) trim($first), \PDO::PARAM_INT);
 		$sth->bindValue(':afterValue', (int) trim($after), \PDO::PARAM_INT);
 		$sth->execute();
