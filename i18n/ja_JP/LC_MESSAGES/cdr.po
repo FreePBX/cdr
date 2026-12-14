@@ -37,7 +37,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreePBX 2.10.0.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:50-0500\n"
+"POT-Creation-Date: 2026-12-14 04:36-0500\n"
 "PO-Revision-Date: 2014-09-18 16:05+0200\n"
 "Last-Translator: Kevin <kevin@qloog.com>\n"
 "Language-Team: Japanese <http://git.freepbx.org/projects/freepbx/cdr/ja/>\n"
@@ -63,7 +63,7 @@ msgstr ""
 msgid "%s sec"
 msgstr ""
 
-#: page.cdr.php:366 /usr/src/freepbx/cdr/page.cdr.php:944
+#: page.cdr.php:366 /usr/src/freepbx/cdr/page.cdr.php:993
 msgid "10 Minutes"
 msgstr "10分毎"
 
@@ -157,19 +157,19 @@ msgstr ""
 msgid "AMA"
 msgstr "AMA"
 
-#: page.cdr.php:1213 page.cdr.php:1297
+#: page.cdr.php:1263 page.cdr.php:1347
 msgid "AMA Flag"
 msgstr "AMAフラグ"
 
-#: page.cdr.php:439 /usr/src/freepbx/cdr/page.cdr.php:1179
+#: page.cdr.php:439 /usr/src/freepbx/cdr/page.cdr.php:1229
 msgid "ANI"
 msgstr "ANI"
 
-#: page.cdr.php:759
+#: page.cdr.php:808
 msgid "Account"
 msgstr "アカウント"
 
-#: page.cdr.php:315 /usr/src/freepbx/cdr/page.cdr.php:361 page.cdr.php:885
+#: page.cdr.php:315 /usr/src/freepbx/cdr/page.cdr.php:361 page.cdr.php:934
 msgid "Account Code"
 msgstr "アカウントコード"
 
@@ -249,11 +249,11 @@ msgstr "最大"
 msgid "Answered"
 msgstr "応答あり"
 
-#: page.cdr.php:444 /usr/src/freepbx/cdr/page.cdr.php:754
+#: page.cdr.php:444 /usr/src/freepbx/cdr/page.cdr.php:803
 msgid "App"
 msgstr "アプリ"
 
-#: page.cdr.php:1185
+#: page.cdr.php:1235
 msgid "Application"
 msgstr "アプリケーション"
 
@@ -265,7 +265,7 @@ msgstr "4月"
 msgid "August"
 msgstr "8月"
 
-#: page.cdr.php:981
+#: page.cdr.php:1030
 msgid "Average Call Time"
 msgstr "平均通話時間"
 
@@ -280,7 +280,7 @@ msgstr "前方一致"
 msgid "Between"
 msgstr "最小"
 
-#: page.cdr.php:1220
+#: page.cdr.php:1270
 msgid "Billing Duration"
 msgstr "課金時間"
 
@@ -349,19 +349,19 @@ msgstr ""
 msgid "Call Data Record report tools for viewing reports of your calls"
 msgstr "通話記録を閲覧するためのコールデータレコードのレポートツール"
 
-#: page.cdr.php:121 /usr/src/freepbx/cdr/page.cdr.php:748
+#: page.cdr.php:121 /usr/src/freepbx/cdr/page.cdr.php:797
 msgid "Call Date"
 msgstr "期間"
 
-#: page.cdr.php:978
+#: page.cdr.php:1027
 msgid "Call Detail Record - Call Graph by"
 msgstr "通話記録グラフ - 集計条件:"
 
-#: page.cdr.php:1092
+#: page.cdr.php:1142
 msgid "Call Detail Record - Concurrent Calls by"
 msgstr "コール詳細記録 - 同時通話集計　条件"
 
-#: page.cdr.php:734
+#: page.cdr.php:783
 msgid "Call Detail Record - Search Returned"
 msgstr "コール詳細記録‐検索結果"
 
@@ -386,15 +386,15 @@ msgstr ""
 msgid "Call History for %s"
 msgstr ""
 
-#: page.cdr.php:378 /usr/src/freepbx/cdr/page.cdr.php:897 page.cdr.php:1271
+#: page.cdr.php:378 /usr/src/freepbx/cdr/page.cdr.php:946 page.cdr.php:1321
 msgid "Caller ID Name"
 msgstr "CallerIDの名前"
 
-#: page.cdr.php:377 /usr/src/freepbx/cdr/page.cdr.php:894 page.cdr.php:1276
+#: page.cdr.php:377 /usr/src/freepbx/cdr/page.cdr.php:943 page.cdr.php:1326
 msgid "Caller ID Number"
 msgstr "CallerIDの番号"
 
-#: page.cdr.php:751 /usr/src/freepbx/cdr/page.cdr.php:1151
+#: page.cdr.php:800 /usr/src/freepbx/cdr/page.cdr.php:1201
 msgid "CallerID"
 msgstr "発信者ID"
 
@@ -406,7 +406,7 @@ msgstr "CallerIDの名前"
 msgid "CallerID Number"
 msgstr "CallerIDの番号"
 
-#: page.cdr.php:734
+#: page.cdr.php:783
 msgid "Calls"
 msgstr "件"
 
@@ -422,8 +422,8 @@ msgstr ""
 msgid "Cdr module "
 msgstr ""
 
-#: page.cdr.php:1142 page.cdr.php:1163 page.cdr.php:1168 page.cdr.php:1202
-#: page.cdr.php:1325
+#: page.cdr.php:1192 page.cdr.php:1213 page.cdr.php:1218 page.cdr.php:1252
+#: page.cdr.php:1375
 msgid "Channel"
 msgstr "チャネル"
 
@@ -447,8 +447,8 @@ msgid "Controls"
 msgstr ""
 
 #: page.cdr.php:259 /usr/src/freepbx/cdr/page.cdr.php:376 page.cdr.php:440
-#: /usr/src/freepbx/cdr/page.cdr.php:753 page.cdr.php:891
-#: /usr/src/freepbx/cdr/page.cdr.php:1174
+#: /usr/src/freepbx/cdr/page.cdr.php:802 page.cdr.php:940
+#: /usr/src/freepbx/cdr/page.cdr.php:1224
 msgid "DID"
 msgstr "DID"
 
@@ -460,7 +460,7 @@ msgstr ""
 msgid "Date/Time"
 msgstr "日時"
 
-#: page.cdr.php:370 /usr/src/freepbx/cdr/page.cdr.php:950
+#: page.cdr.php:370 /usr/src/freepbx/cdr/page.cdr.php:999
 msgid "Day"
 msgstr "日付毎"
 
@@ -468,7 +468,7 @@ msgstr "日付毎"
 msgid "Day of Week"
 msgstr ""
 
-#: page.cdr.php:934
+#: page.cdr.php:983
 msgid "Day of week"
 msgstr "曜日毎"
 
@@ -502,11 +502,11 @@ msgstr ""
 msgid "Description of the blocked number"
 msgstr ""
 
-#: page.cdr.php:278 /usr/src/freepbx/cdr/page.cdr.php:755
+#: page.cdr.php:278 /usr/src/freepbx/cdr/page.cdr.php:804
 msgid "Destination"
 msgstr "発信先"
 
-#: page.cdr.php:381 /usr/src/freepbx/cdr/page.cdr.php:906
+#: page.cdr.php:381 /usr/src/freepbx/cdr/page.cdr.php:955
 msgid "Destination Caller ID Name"
 msgstr "発信先CallerIDの名前"
 
@@ -514,23 +514,23 @@ msgstr "発信先CallerIDの名前"
 msgid "Destination CallerID Name"
 msgstr "発信先のCallerIDの名前"
 
-#: page.cdr.php:1202
+#: page.cdr.php:1252
 msgid "Destination Context"
 msgstr "宛先コンテキスト"
 
-#: page.cdr.php:375 /usr/src/freepbx/cdr/page.cdr.php:888
+#: page.cdr.php:375 /usr/src/freepbx/cdr/page.cdr.php:937
 msgid "Destination Number"
 msgstr "宛先番号"
 
-#: page.cdr.php:1286
+#: page.cdr.php:1336
 msgid "Dialplan context"
 msgstr "ダイヤルプランコンテキスト"
 
-#: page.cdr.php:1281
+#: page.cdr.php:1331
 msgid "Dialplan exten"
 msgstr "ダイヤルプランexten"
 
-#: page.cdr.php:336 /usr/src/freepbx/cdr/page.cdr.php:756
+#: page.cdr.php:336 /usr/src/freepbx/cdr/page.cdr.php:805
 msgid "Disposition"
 msgstr "通話結果"
 
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: page.cdr.php:326 /usr/src/freepbx/cdr/page.cdr.php:757
+#: page.cdr.php:326 /usr/src/freepbx/cdr/page.cdr.php:806
 #: ucp/views/widget.php:29
 msgid "Duration"
 msgstr "通話時間"
@@ -589,7 +589,7 @@ msgstr "後方一致"
 msgid "Event"
 msgstr "イベント"
 
-#: page.cdr.php:1317
+#: page.cdr.php:1367
 msgid "Event Extra"
 msgstr "エキストライベント"
 
@@ -632,11 +632,11 @@ msgstr ""
 msgid "From"
 msgstr "開始日時"
 
-#: page.cdr.php:983
+#: page.cdr.php:1032
 msgid "Go to the CDR Graph"
 msgstr "グラフへ"
 
-#: page.cdr.php:982
+#: page.cdr.php:1031
 msgid "Go to the top of the CDR table"
 msgstr "テーブル先頭へ"
 
@@ -644,7 +644,7 @@ msgstr "テーブル先頭へ"
 msgid "Group By"
 msgstr "グラフの集計条件"
 
-#: page.cdr.php:367 /usr/src/freepbx/cdr/page.cdr.php:914
+#: page.cdr.php:367 /usr/src/freepbx/cdr/page.cdr.php:963
 msgid "Hour"
 msgstr "1時間毎"
 
@@ -652,7 +652,7 @@ msgstr "1時間毎"
 msgid "Hour of Day"
 msgstr ""
 
-#: page.cdr.php:919
+#: page.cdr.php:968
 msgid "Hour of day"
 msgstr "1時間毎(年月日は無視)"
 
@@ -698,7 +698,7 @@ msgstr ""
 msgid "March"
 msgstr "3月"
 
-#: page.cdr.php:980 /usr/src/freepbx/cdr/page.cdr.php:1094
+#: page.cdr.php:1029 page.cdr.php:1144
 msgid "Max Calls"
 msgstr "最大コール数"
 
@@ -710,11 +710,11 @@ msgstr "5月"
 msgid "Message for the request"
 msgstr ""
 
-#: page.cdr.php:365 /usr/src/freepbx/cdr/page.cdr.php:939
+#: page.cdr.php:365 /usr/src/freepbx/cdr/page.cdr.php:988
 msgid "Minute"
 msgstr "1 分毎"
 
-#: page.cdr.php:372 /usr/src/freepbx/cdr/page.cdr.php:929
+#: page.cdr.php:372 /usr/src/freepbx/cdr/page.cdr.php:978
 msgid "Month"
 msgstr "1月毎"
 
@@ -769,15 +769,15 @@ msgstr "古い順"
 msgid "Order By"
 msgstr "並び順"
 
-#: page.cdr.php:380 /usr/src/freepbx/cdr/page.cdr.php:903
+#: page.cdr.php:380 /usr/src/freepbx/cdr/page.cdr.php:952
 msgid "Outbound Caller ID Name"
 msgstr "外部発信したCallerIDの名前"
 
-#: page.cdr.php:379 /usr/src/freepbx/cdr/page.cdr.php:900
+#: page.cdr.php:379 /usr/src/freepbx/cdr/page.cdr.php:949
 msgid "Outbound Caller ID Number"
 msgstr "外部発信したCallerIDの番号"
 
-#: page.cdr.php:752
+#: page.cdr.php:801
 msgid "Outbound CallerID"
 msgstr "外部発信CallerID"
 
@@ -789,11 +789,11 @@ msgstr "アウトバウンドCallerIDの番号"
 msgid "Playback"
 msgstr ""
 
-#: page.cdr.php:749
+#: page.cdr.php:798
 msgid "Recording"
 msgstr "録音ファイル"
 
-#: page.cdr.php:736
+#: page.cdr.php:785
 msgid "Related Call Detail Records"
 msgstr "関連したコール記録"
 
@@ -907,7 +907,7 @@ msgstr ""
 msgid "Status for the request"
 msgstr ""
 
-#: page.cdr.php:750
+#: page.cdr.php:799
 msgid "System"
 msgstr "システム"
 
@@ -1046,7 +1046,7 @@ msgstr ""
 msgid "This extension is not assigned to this user."
 msgstr ""
 
-#: page.cdr.php:435 /usr/src/freepbx/cdr/page.cdr.php:1095
+#: page.cdr.php:435 /usr/src/freepbx/cdr/page.cdr.php:1145
 msgid "Time"
 msgstr "時刻"
 
@@ -1054,11 +1054,11 @@ msgstr "時刻"
 msgid "To"
 msgstr "終了日時"
 
-#: page.cdr.php:980 /usr/src/freepbx/cdr/page.cdr.php:1094
+#: page.cdr.php:1029 page.cdr.php:1144
 msgid "Total Calls"
 msgstr "合計コール数"
 
-#: page.cdr.php:980
+#: page.cdr.php:1029
 msgid "Total Duration"
 msgstr "合計通話時間"
 
@@ -1086,7 +1086,7 @@ msgstr ""
 msgid "Unable to add index to recordingfile field in the cdr table"
 msgstr ""
 
-#: page.cdr.php:1131 page.cdr.php:1134
+#: page.cdr.php:1181 page.cdr.php:1184
 msgid "UniqueID"
 msgstr "ユニークID"
 
@@ -1100,7 +1100,7 @@ msgid ""
 "ie. software crash, power failure, kill -9, etc. Default is "
 msgstr ""
 
-#: page.cdr.php:362 /usr/src/freepbx/cdr/page.cdr.php:909
+#: page.cdr.php:362 /usr/src/freepbx/cdr/page.cdr.php:958
 msgid "User Field"
 msgstr "ユーザーフィールド"
 
@@ -1108,11 +1108,11 @@ msgstr "ユーザーフィールド"
 msgid "User Primary Extension"
 msgstr ""
 
-#: page.cdr.php:446 /usr/src/freepbx/cdr/page.cdr.php:1311
+#: page.cdr.php:446 /usr/src/freepbx/cdr/page.cdr.php:1361
 msgid "UserDefType"
 msgstr "ユーザー定義タイプ"
 
-#: page.cdr.php:304 /usr/src/freepbx/cdr/page.cdr.php:758
+#: page.cdr.php:304 /usr/src/freepbx/cdr/page.cdr.php:807
 msgid "Userfield"
 msgstr "ユーザーフィールド"
 
@@ -1120,7 +1120,7 @@ msgstr "ユーザーフィールド"
 msgid "Voicemail"
 msgstr ""
 
-#: page.cdr.php:371 /usr/src/freepbx/cdr/page.cdr.php:924
+#: page.cdr.php:371 /usr/src/freepbx/cdr/page.cdr.php:973
 msgid "Week ( Sun-Sat )"
 msgstr "1 週毎(日曜-土曜)"
 
@@ -1137,7 +1137,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: page.cdr.php:848 ucp/assets/js/global.js:85
+#: page.cdr.php:897 ucp/assets/js/global.js:85
 #, perl-format, php-format
 msgid ""
 "You are missing support for playback in this browser. To fully support HTML5 "

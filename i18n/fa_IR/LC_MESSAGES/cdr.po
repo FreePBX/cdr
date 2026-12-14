@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:50-0500\n"
+"POT-Creation-Date: 2026-12-14 04:36-0500\n"
 "PO-Revision-Date: 2016-05-05 19:13+0200\n"
 "Last-Translator: Media <mousavi.media@gmail.com>\n"
 "Language-Team: Persian (Iran) <http://weblate.freepbx.org/projects/freepbx/"
@@ -36,7 +36,7 @@ msgstr "%s دقیقه, %sثانیه"
 msgid "%s sec"
 msgstr "%sثانیه"
 
-#: page.cdr.php:366 /usr/src/freepbx/cdr/page.cdr.php:944
+#: page.cdr.php:366 /usr/src/freepbx/cdr/page.cdr.php:993
 msgid "10 Minutes"
 msgstr "۱۰دقیقه"
 
@@ -127,19 +127,19 @@ msgstr ""
 msgid "AMA"
 msgstr "AMA"
 
-#: page.cdr.php:1213 page.cdr.php:1297
+#: page.cdr.php:1263 page.cdr.php:1347
 msgid "AMA Flag"
 msgstr "پرچم AMA"
 
-#: page.cdr.php:439 /usr/src/freepbx/cdr/page.cdr.php:1179
+#: page.cdr.php:439 /usr/src/freepbx/cdr/page.cdr.php:1229
 msgid "ANI"
 msgstr "ANI"
 
-#: page.cdr.php:759
+#: page.cdr.php:808
 msgid "Account"
 msgstr "حساب"
 
-#: page.cdr.php:315 /usr/src/freepbx/cdr/page.cdr.php:361 page.cdr.php:885
+#: page.cdr.php:315 /usr/src/freepbx/cdr/page.cdr.php:361 page.cdr.php:934
 msgid "Account Code"
 msgstr "کد حساب"
 
@@ -219,11 +219,11 @@ msgstr "و"
 msgid "Answered"
 msgstr "پاسخ داده شده"
 
-#: page.cdr.php:444 /usr/src/freepbx/cdr/page.cdr.php:754
+#: page.cdr.php:444 /usr/src/freepbx/cdr/page.cdr.php:803
 msgid "App"
 msgstr "نرم افزار"
 
-#: page.cdr.php:1185
+#: page.cdr.php:1235
 msgid "Application"
 msgstr "درخواست"
 
@@ -235,7 +235,7 @@ msgstr "آپریل"
 msgid "August"
 msgstr "آگوست"
 
-#: page.cdr.php:981
+#: page.cdr.php:1030
 msgid "Average Call Time"
 msgstr "میانگین زمان تماس"
 
@@ -250,7 +250,7 @@ msgstr "شروع با"
 msgid "Between"
 msgstr "بین"
 
-#: page.cdr.php:1220
+#: page.cdr.php:1270
 msgid "Billing Duration"
 msgstr "هزینه مدت زمان"
 
@@ -319,19 +319,19 @@ msgstr ""
 msgid "Call Data Record report tools for viewing reports of your calls"
 msgstr "ابزار گزارش تماس برای مشاهده انواع گزارشهای تماس"
 
-#: page.cdr.php:121 /usr/src/freepbx/cdr/page.cdr.php:748
+#: page.cdr.php:121 /usr/src/freepbx/cdr/page.cdr.php:797
 msgid "Call Date"
 msgstr "تاریخ تماس"
 
-#: page.cdr.php:978
+#: page.cdr.php:1027
 msgid "Call Detail Record - Call Graph by"
 msgstr "ثبت جزییات تماس - گراف تماس با"
 
-#: page.cdr.php:1092
+#: page.cdr.php:1142
 msgid "Call Detail Record - Concurrent Calls by"
 msgstr "ثبت جزییات تماس - تماسهای فعلی با"
 
-#: page.cdr.php:734
+#: page.cdr.php:783
 msgid "Call Detail Record - Search Returned"
 msgstr "ثبت جزییات تماس - پاسخ جستجو"
 
@@ -356,15 +356,15 @@ msgstr "تاریخچه تماس"
 msgid "Call History for %s"
 msgstr ""
 
-#: page.cdr.php:378 /usr/src/freepbx/cdr/page.cdr.php:897 page.cdr.php:1271
+#: page.cdr.php:378 /usr/src/freepbx/cdr/page.cdr.php:946 page.cdr.php:1321
 msgid "Caller ID Name"
 msgstr "نام شناسه تماس"
 
-#: page.cdr.php:377 /usr/src/freepbx/cdr/page.cdr.php:894 page.cdr.php:1276
+#: page.cdr.php:377 /usr/src/freepbx/cdr/page.cdr.php:943 page.cdr.php:1326
 msgid "Caller ID Number"
 msgstr "شماره شناسه تماس"
 
-#: page.cdr.php:751 /usr/src/freepbx/cdr/page.cdr.php:1151
+#: page.cdr.php:800 /usr/src/freepbx/cdr/page.cdr.php:1201
 msgid "CallerID"
 msgstr "شناسه تماس گیرنده"
 
@@ -376,7 +376,7 @@ msgstr "نام تماس گیرنده"
 msgid "CallerID Number"
 msgstr "شماره تماس گیرنده"
 
-#: page.cdr.php:734
+#: page.cdr.php:783
 msgid "Calls"
 msgstr "تماسها"
 
@@ -392,8 +392,8 @@ msgstr ""
 msgid "Cdr module "
 msgstr ""
 
-#: page.cdr.php:1142 page.cdr.php:1163 page.cdr.php:1168 page.cdr.php:1202
-#: page.cdr.php:1325
+#: page.cdr.php:1192 page.cdr.php:1213 page.cdr.php:1218 page.cdr.php:1252
+#: page.cdr.php:1375
 msgid "Channel"
 msgstr "کانال"
 
@@ -417,8 +417,8 @@ msgid "Controls"
 msgstr "کنترلها"
 
 #: page.cdr.php:259 /usr/src/freepbx/cdr/page.cdr.php:376 page.cdr.php:440
-#: /usr/src/freepbx/cdr/page.cdr.php:753 page.cdr.php:891
-#: /usr/src/freepbx/cdr/page.cdr.php:1174
+#: /usr/src/freepbx/cdr/page.cdr.php:802 page.cdr.php:940
+#: /usr/src/freepbx/cdr/page.cdr.php:1224
 msgid "DID"
 msgstr "داخلی مستقیم (DID)"
 
@@ -430,7 +430,7 @@ msgstr "تاریخ"
 msgid "Date/Time"
 msgstr "تاریخ/ساعت"
 
-#: page.cdr.php:370 /usr/src/freepbx/cdr/page.cdr.php:950
+#: page.cdr.php:370 /usr/src/freepbx/cdr/page.cdr.php:999
 msgid "Day"
 msgstr "روز"
 
@@ -438,7 +438,7 @@ msgstr "روز"
 msgid "Day of Week"
 msgstr ""
 
-#: page.cdr.php:934
+#: page.cdr.php:983
 msgid "Day of week"
 msgstr "روز هفته"
 
@@ -472,11 +472,11 @@ msgstr "توضیح"
 msgid "Description of the blocked number"
 msgstr ""
 
-#: page.cdr.php:278 /usr/src/freepbx/cdr/page.cdr.php:755
+#: page.cdr.php:278 /usr/src/freepbx/cdr/page.cdr.php:804
 msgid "Destination"
 msgstr "مقصد"
 
-#: page.cdr.php:381 /usr/src/freepbx/cdr/page.cdr.php:906
+#: page.cdr.php:381 /usr/src/freepbx/cdr/page.cdr.php:955
 msgid "Destination Caller ID Name"
 msgstr "مقصدنام تماس گیرنده"
 
@@ -484,23 +484,23 @@ msgstr "مقصدنام تماس گیرنده"
 msgid "Destination CallerID Name"
 msgstr "مقصدنام تماس گیرنده"
 
-#: page.cdr.php:1202
+#: page.cdr.php:1252
 msgid "Destination Context"
 msgstr "چهارچوب مقصد"
 
-#: page.cdr.php:375 /usr/src/freepbx/cdr/page.cdr.php:888
+#: page.cdr.php:375 /usr/src/freepbx/cdr/page.cdr.php:937
 msgid "Destination Number"
 msgstr "شماره مقصد"
 
-#: page.cdr.php:1286
+#: page.cdr.php:1336
 msgid "Dialplan context"
 msgstr "چهار چوب پلان تماس"
 
-#: page.cdr.php:1281
+#: page.cdr.php:1331
 msgid "Dialplan exten"
 msgstr "داخلی پلان تماس"
 
-#: page.cdr.php:336 /usr/src/freepbx/cdr/page.cdr.php:756
+#: page.cdr.php:336 /usr/src/freepbx/cdr/page.cdr.php:805
 msgid "Disposition"
 msgstr "وضعیت"
 
@@ -519,7 +519,7 @@ msgstr ""
 msgid "Download"
 msgstr "دانلود"
 
-#: page.cdr.php:326 /usr/src/freepbx/cdr/page.cdr.php:757
+#: page.cdr.php:326 /usr/src/freepbx/cdr/page.cdr.php:806
 #: ucp/views/widget.php:29
 msgid "Duration"
 msgstr "مدت زمان"
@@ -559,7 +559,7 @@ msgstr "خاتمه با"
 msgid "Event"
 msgstr "رویداد"
 
-#: page.cdr.php:1317
+#: page.cdr.php:1367
 msgid "Event Extra"
 msgstr "رویداد بیشتر"
 
@@ -602,11 +602,11 @@ msgstr "قدغن"
 msgid "From"
 msgstr "از"
 
-#: page.cdr.php:983
+#: page.cdr.php:1032
 msgid "Go to the CDR Graph"
 msgstr "مرلجعه به گراف CDR"
 
-#: page.cdr.php:982
+#: page.cdr.php:1031
 msgid "Go to the top of the CDR table"
 msgstr "مراجعه به بالای جدول CDR"
 
@@ -614,7 +614,7 @@ msgstr "مراجعه به بالای جدول CDR"
 msgid "Group By"
 msgstr "گروه با"
 
-#: page.cdr.php:367 /usr/src/freepbx/cdr/page.cdr.php:914
+#: page.cdr.php:367 /usr/src/freepbx/cdr/page.cdr.php:963
 msgid "Hour"
 msgstr "ساعت"
 
@@ -622,7 +622,7 @@ msgstr "ساعت"
 msgid "Hour of Day"
 msgstr ""
 
-#: page.cdr.php:919
+#: page.cdr.php:968
 msgid "Hour of day"
 msgstr "ساعت از روز"
 
@@ -668,7 +668,7 @@ msgstr ""
 msgid "March"
 msgstr "مارچ"
 
-#: page.cdr.php:980 /usr/src/freepbx/cdr/page.cdr.php:1094
+#: page.cdr.php:1029 page.cdr.php:1144
 msgid "Max Calls"
 msgstr "بیشترین تماسها"
 
@@ -680,11 +680,11 @@ msgstr "می"
 msgid "Message for the request"
 msgstr ""
 
-#: page.cdr.php:365 /usr/src/freepbx/cdr/page.cdr.php:939
+#: page.cdr.php:365 /usr/src/freepbx/cdr/page.cdr.php:988
 msgid "Minute"
 msgstr "دقیقه"
 
-#: page.cdr.php:372 /usr/src/freepbx/cdr/page.cdr.php:929
+#: page.cdr.php:372 /usr/src/freepbx/cdr/page.cdr.php:978
 msgid "Month"
 msgstr "ماه"
 
@@ -739,15 +739,15 @@ msgstr "ابتدا قدیمی تر"
 msgid "Order By"
 msgstr "مرتب سازی با"
 
-#: page.cdr.php:380 /usr/src/freepbx/cdr/page.cdr.php:903
+#: page.cdr.php:380 /usr/src/freepbx/cdr/page.cdr.php:952
 msgid "Outbound Caller ID Name"
 msgstr "نام تماس گیرنده در راه دور"
 
-#: page.cdr.php:379 /usr/src/freepbx/cdr/page.cdr.php:900
+#: page.cdr.php:379 /usr/src/freepbx/cdr/page.cdr.php:949
 msgid "Outbound Caller ID Number"
 msgstr "شماره تماس گیرنده در راه دور"
 
-#: page.cdr.php:752
+#: page.cdr.php:801
 msgid "Outbound CallerID"
 msgstr "شناسه تماس در راه دور"
 
@@ -759,11 +759,11 @@ msgstr "شماره تماس گیرنده در راه دور"
 msgid "Playback"
 msgstr "پخش مجدد"
 
-#: page.cdr.php:749
+#: page.cdr.php:798
 msgid "Recording"
 msgstr "ضبط کردن"
 
-#: page.cdr.php:736
+#: page.cdr.php:785
 msgid "Related Call Detail Records"
 msgstr "مربوط به جزییات تماس"
 
@@ -873,7 +873,7 @@ msgstr ""
 msgid "Status for the request"
 msgstr ""
 
-#: page.cdr.php:750
+#: page.cdr.php:799
 msgid "System"
 msgstr "سیستم"
 
@@ -1014,7 +1014,7 @@ msgstr ""
 msgid "This extension is not assigned to this user."
 msgstr ""
 
-#: page.cdr.php:435 /usr/src/freepbx/cdr/page.cdr.php:1095
+#: page.cdr.php:435 /usr/src/freepbx/cdr/page.cdr.php:1145
 msgid "Time"
 msgstr "ساعت"
 
@@ -1022,11 +1022,11 @@ msgstr "ساعت"
 msgid "To"
 msgstr "به"
 
-#: page.cdr.php:980 /usr/src/freepbx/cdr/page.cdr.php:1094
+#: page.cdr.php:1029 page.cdr.php:1144
 msgid "Total Calls"
 msgstr "مجموع تماسها"
 
-#: page.cdr.php:980
+#: page.cdr.php:1029
 msgid "Total Duration"
 msgstr "مجموع مدتها"
 
@@ -1054,7 +1054,7 @@ msgstr ""
 msgid "Unable to add index to recordingfile field in the cdr table"
 msgstr ""
 
-#: page.cdr.php:1131 page.cdr.php:1134
+#: page.cdr.php:1181 page.cdr.php:1184
 msgid "UniqueID"
 msgstr "شناسه یکتا"
 
@@ -1068,7 +1068,7 @@ msgid ""
 "ie. software crash, power failure, kill -9, etc. Default is "
 msgstr ""
 
-#: page.cdr.php:362 /usr/src/freepbx/cdr/page.cdr.php:909
+#: page.cdr.php:362 /usr/src/freepbx/cdr/page.cdr.php:958
 msgid "User Field"
 msgstr "فیلد کاربری"
 
@@ -1076,11 +1076,11 @@ msgstr "فیلد کاربری"
 msgid "User Primary Extension"
 msgstr "داخلی اصلی کاربر"
 
-#: page.cdr.php:446 /usr/src/freepbx/cdr/page.cdr.php:1311
+#: page.cdr.php:446 /usr/src/freepbx/cdr/page.cdr.php:1361
 msgid "UserDefType"
 msgstr "نوع تعریف شده توسط کاربر"
 
-#: page.cdr.php:304 /usr/src/freepbx/cdr/page.cdr.php:758
+#: page.cdr.php:304 /usr/src/freepbx/cdr/page.cdr.php:807
 msgid "Userfield"
 msgstr "فیلد کاربر"
 
@@ -1088,7 +1088,7 @@ msgstr "فیلد کاربر"
 msgid "Voicemail"
 msgstr "ایمیل صوتی"
 
-#: page.cdr.php:371 /usr/src/freepbx/cdr/page.cdr.php:924
+#: page.cdr.php:371 /usr/src/freepbx/cdr/page.cdr.php:973
 msgid "Week ( Sun-Sat )"
 msgstr "هفته (شنبه،یکشنبه )"
 
@@ -1105,7 +1105,7 @@ msgstr ""
 msgid "Yes"
 msgstr "بله"
 
-#: page.cdr.php:848 ucp/assets/js/global.js:85
+#: page.cdr.php:897 ucp/assets/js/global.js:85
 #, perl-format, php-format
 msgid ""
 "You are missing support for playback in this browser. To fully support HTML5 "
